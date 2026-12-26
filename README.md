@@ -124,8 +124,10 @@ progress.words({ elsewhere: true });   // practiced in other apps: good review c
 - German at A1, nouns with article and plural, the conventions of Sofis
   Land's `docs/VocabularyList.md`. Spanish is the help language.
 - Release: bump `version` in `package.json` (minor for new words or
-  phrases, major for a breaking API change), tag `vX.Y.Z`, push the tag,
-  then update the tag in each app.
+  phrases, major for a breaking API change) and push to `main`. The
+  Release workflow (`.github/workflows/release.yml`) runs the tests, tags
+  `vX.Y.Z` and publishes the GitHub release by itself; then update the tag
+  in each app. Never tag by hand.
 
 ## Development
 
