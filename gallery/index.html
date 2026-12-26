@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulario de Sofis Land</title>
+  <style>
+    :root { --ink: #3b2a1f; --teal: #2f7a79; --paper: #fffaf2; --cream: #f6ead8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: var(--cream); }
+    header { padding: 20px 16px 8px; max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    header p { margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; max-width: 1100px; margin: 0 auto; }
+    nav button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--teal); border-radius: 999px; background: var(--paper); color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }
+    nav button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 8px 16px 32px; max-width: 1100px; margin: 0 auto; }
+    article { background: var(--paper); border-radius: 14px; padding: 10px; text-align: center; box-shadow: 0 2px 0 rgba(59,42,31,.12); }
+    canvas { width: 120px; height: 120px; display: block; margin: 0 auto 6px; }
+    .de { font-weight: 800; font-size: 1.05rem; }
+    .es { font-style: italic; }
+    .meta { font-size: .78rem; color: #7a6a5c; margin-top: 4px; overflow-wrap: anywhere; }
+    main.phrase-list { display: block; }
+    .phrases { background: var(--paper); border-radius: 14px; padding: 6px 14px; margin-bottom: 12px; }
+    .phrases h2 { font-size: 1.05rem; margin: 10px 0 4px; color: var(--teal); }
+    .phrase { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #eee3d2; }
+    .phrase .meta { margin-top: 2px; }
+    button.listen { border: 0; background: none; font-size: 1.1rem; cursor: pointer; min-width: 44px; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vocabulario de Sofis Land</h1>
+    <p>Las palabras (con su dibujo) y las frases que comparten todos los juegos del universo. <span id="count"></span></p>
+  </header>
+  <nav aria-label="Categorías"></nav>
+  <main></main>
+  <script type="module">
+    import { WORDS, CATEGORIES, PHRASES, PHRASE_CATEGORIES, drawWord } from '../index.js';
+    const nav = document.querySelector('nav'), main = document.querySelector('main');
+    document.getElementById('count').textContent = `${WORDS.length} palabras y ${PHRASES.length} frases.`;
+    let active = 'all';
+    function speak(text) {
+      if (!window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    const listenButton = (text) => {
+      const b = document.createElement('button'); b.className = 'listen'; b.type = 'button';
+      b.textContent = '🔊'; b.setAttribute('aria-label', `Escuchar ${text}`);
+      b.addEventListener('click', () => speak(text.replace(/…/g, '')));
+      return b;
+    };
+    function wordCard(w) {
+      const card = document.createElement('article');
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 240;
+      drawWord(canvas.getContext('2d'), w.key, 240);
+      const de = document.createElement('div'); de.className = 'de'; de.lang = 'de'; de.textContent = w.de;
+      const es = document.createElement('div'); es.className = 'es'; es.textContent = w.es;
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = [w.key, w.plural && !w.pluralOnly ? `pl. die ${w.plural}` : null].filter(Boolean).join(' · ');
+      card.append(canvas, de, es, listenButton(w.de), meta);
+      return card;
+    }
+    function phraseSection(c) {
+      const section = document.createElement('section'); section.className = 'phrases';
+      const h = document.createElement('h2'); h.textContent = c.es; section.append(h);
+      for (const p of PHRASES.filter((x) => x.category === c.id)) {
+        const row = document.createElement('div'); row.className = 'phrase';
+        const text = document.createElement('div');
+        const de = document.createElement('div'); de.className = 'de'; de.lang = 'de'; de.textContent = p.de;
+        const es = document.createElement('div'); es.className = 'es'; es.textContent = p.es;
+        const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = p.key;
+        text.append(de, es, meta); row.append(text, listenButton(p.de)); section.append(row);
+      }
+      return section;
+    }
+    function render() {
+      nav.replaceChildren(...[{ id: 'all', es: 'todas' }, ...CATEGORIES, { id: 'phrases', es: 'frases' }].map((c) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = c.es;
+        b.setAttribute('aria-pressed', String(active === c.id));
+        b.addEventListener('click', () => { active = c.id; render(); });
+        return b;
+      }));
+      main.classList.toggle('phrase-list', active === 'phrases');
+      if (active === 'phrases') main.replaceChildren(...PHRASE_CATEGORIES.map(phraseSection));
+      else main.replaceChildren(...WORDS.filter((w) => active === 'all' || w.category === active).map(wordCard));
+    }
+    render();
+  </script>
+</body>
+</html>

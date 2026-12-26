@@ -1,0 +1,21 @@
+{
+  "name": "sofis-land-vocab",
+  "version": "1.0.0",
+  "description": "Shared German words with procedural pictures, phrases and progress for the Sofis Land apps",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./words": "./src/words.js",
+    "./phrases": "./src/phrases.js",
+    "./draw": "./src/draw.js",
+    "./progress": "./src/progress.js",
+    "./data/*": "./src/data/*",
+    "./render/*": "./src/render/*"
+  },
+  "files": ["index.js", "src"],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "UNLICENSED"
+}

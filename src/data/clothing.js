@@ -1,0 +1,192 @@
+// Clothing of the Sofis Land universe, by where it is worn: oben
+// (arriba), unten (abajo), schuhe (zapatos), accessoires (accesorios).
+// `esIndefinitePlural` is the Spanish indefinite article for the plural.
+export const CLOTHING_CATEGORIES = {
+  oben: [
+    {
+      id: "shirt",
+      word: "Hemd",
+      plural: "Hemden",
+      article: "das",
+      translation: "camisa",
+      translationPlural: "camisas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "tshirt",
+      word: "T-Shirt",
+      plural: "T-Shirts",
+      article: "das",
+      translation: "camiseta",
+      translationPlural: "camisetas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "bluse",
+      word: "Bluse",
+      plural: "Blusen",
+      article: "die",
+      translation: "blusa",
+      translationPlural: "blusas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "jacke",
+      word: "Jacke",
+      plural: "Jacken",
+      article: "die",
+      translation: "chaqueta",
+      translationPlural: "chaquetas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "pullover",
+      word: "Pullover",
+      plural: "Pullover",
+      article: "der",
+      translation: "suéter",
+      translationPlural: "suéteres",
+      esIndefinitePlural: "unos",
+    },
+  ],
+  unten: [
+    {
+      id: "hose",
+      word: "Hose",
+      plural: "Hosen",
+      article: "die",
+      translation: "pantalón",
+      translationPlural: "pantalones",
+      esIndefinitePlural: "unos",
+    },
+    {
+      id: "shorts",
+      word: "Shorts",
+      plural: "Shorts",
+      article: "die",
+      translation: "shorts",
+      translationPlural: "shorts",
+      esIndefinitePlural: "unos",
+    },
+    {
+      id: "rock",
+      word: "Rock",
+      plural: "Röcke",
+      article: "der",
+      translation: "falda",
+      translationPlural: "faldas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      // die Jogginghose (Wardrobe.md §2): soft trousers with ribbed cuffs.
+      id: "jogginghose",
+      word: "Jogginghose",
+      plural: "Jogginghosen",
+      article: "die",
+      translation: "sudadera",
+      translationPlural: "sudaderas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "jeans",
+      word: "Jeans",
+      plural: "Jeans",
+      article: "die",
+      translation: "jeans",
+      translationPlural: "jeans",
+      esIndefinitePlural: "unos",
+    },
+  ],
+  schuhe: [
+    {
+      id: "schuh",
+      word: "Schuh",
+      plural: "Schuhe",
+      article: "der",
+      translation: "zapato",
+      translationPlural: "zapatos",
+      esIndefinitePlural: "unos",
+    },
+    {
+      id: "sandalen",
+      word: "Sandale",
+      plural: "Sandalen",
+      article: "die",
+      translation: "sandalia",
+      translationPlural: "sandalias",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "stiefel",
+      word: "Stiefel",
+      plural: "Stiefel",
+      article: "der",
+      translation: "bota",
+      translationPlural: "botas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "turner",
+      word: "Turnschuh",
+      plural: "Turnschuhe",
+      article: "der",
+      translation: "zapatilla deportiva",
+      translationPlural: "zapatillas deportivas",
+      esIndefinitePlural: "unas",
+    },
+  ],
+  accessoires: [
+    {
+      id: "hut",
+      word: "Hut",
+      plural: "Hüte",
+      article: "der",
+      translation: "sombrero",
+      translationPlural: "sombreros",
+      esIndefinitePlural: "unos",
+    },
+    {
+      id: "brille",
+      word: "Brille",
+      plural: "Brillen",
+      article: "die",
+      translation: "gafas",
+      translationPlural: "gafas",
+      esIndefinitePlural: "unas",
+    },
+    {
+      id: "kette",
+      word: "Kette",
+      plural: "Ketten",
+      article: "die",
+      translation: "collar",
+      translationPlural: "collares",
+      esIndefinitePlural: "unos",
+    },
+    {
+      id: "schal",
+      word: "Schal",
+      plural: "Schals",
+      article: "der",
+      translation: "bufanda",
+      translationPlural: "bufandas",
+      esIndefinitePlural: "unas",
+    },
+  ],
+};
+
+// Der Badeanzug (docs/Wardrobe.md §6): a one-piece outside the four day
+// slots, worn on its own from the closet and sold at der Kleiderladen.
+export const SWIMSUIT = {
+  id: "badeanzug",
+  word: "Badeanzug",
+  plural: "Badeanzüge",
+  article: "der",
+  translation: "vestido de baño",
+  translationPlural: "vestidos de baño",
+  esIndefinitePlural: "unos",
+};
+
+// Flatten all clothing items for easy access
+
+export const ALL_CLOTHING = Object.values(CLOTHING_CATEGORIES).flat();
