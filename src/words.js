@@ -25,6 +25,7 @@ export const CATEGORIES = [
   { id: 'toy', de: 'das Spielzeug', es: 'juguetes' },
   { id: 'clothing', de: 'die Kleidung', es: 'ropa' },
   { id: 'nature', de: 'die Natur', es: 'naturaleza' },
+  { id: 'farm', de: 'der Bauernhof', es: 'la granja' },
 ];
 
 // [id, article, noun, plural, es, extra]
@@ -92,6 +93,8 @@ export const WORDS = [
   noun('animal', 'schwein', 'das', 'Schwein', 'Schweine', 'el cerdo'),
   noun('animal', 'schaf', 'das', 'Schaf', 'Schafe', 'la oveja'),
   noun('animal', 'huhn', 'das', 'Huhn', 'Hühner', 'la gallina'),
+  noun('animal', 'pferd', 'das', 'Pferd', 'Pferde', 'el caballo'),
+  noun('animal', 'ziege', 'die', 'Ziege', 'Ziegen', 'la cabra'),
   noun('animal', 'dinosaurier', 'der', 'Dinosaurier', 'Dinosaurier', 'el dinosaurio', { aliases: ['plush:dinosaurier'] }),
   noun('animal', 'einhorn', 'das', 'Einhorn', 'Einhörner', 'el unicornio'),
 
@@ -108,6 +111,13 @@ export const WORDS = [
 
   noun('nature', 'pflanze', 'die', 'Pflanze', 'Pflanzen', 'la planta'),
   noun('nature', 'busch', 'der', 'Busch', 'Büsche', 'el arbusto'),
+
+  noun('farm', 'scheune', 'die', 'Scheune', 'Scheunen', 'el granero'),
+  noun('farm', 'traktor', 'der', 'Traktor', 'Traktoren', 'el tractor'),
+  noun('farm', 'heu', 'das', 'Heu', null, 'el heno'),
+  noun('farm', 'futter', 'das', 'Futter', null, 'el pienso'),
+  noun('farm', 'eimer', 'der', 'Eimer', 'Eimer', 'el cubo'),
+  noun('farm', 'schwamm', 'der', 'Schwamm', 'Schwämme', 'la esponja'),
 ];
 
 const byKey = new Map();

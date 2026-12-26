@@ -5,7 +5,7 @@ import { PHRASES, PHRASE_CATEGORIES, phraseFor, talkPhrase, listPhrases, WORDS, 
 test('phrases have unique keys, a known category, German and Spanish', () => {
   const cats = new Set(PHRASE_CATEGORIES.map((c) => c.id)), keys = new Set();
   for (const p of PHRASES) {
-    assert.match(p.key, /^phrase:(talk\.)?[a-zA-Z]+$/, p.key);
+    assert.match(p.key, /^phrase:((talk|farm)\.)?[a-zA-Z]+$/, p.key);
     assert.ok(!keys.has(p.key), p.key); keys.add(p.key);
     assert.ok(cats.has(p.category), p.key);
     assert.ok(p.de.trim() && p.es.trim(), p.key);

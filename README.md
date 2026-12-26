@@ -7,11 +7,12 @@ any other game of the universe (memory, vocabulary quizzes…) can use it the
 same way, so all apps teach the same words, draw them the same way and
 know what the player already practiced elsewhere.
 
-- **90 words** in 10 categories: colors, numbers, shapes, fruit, food,
-  drinks, animals, toys, clothing, nature. Nouns carry article and plural.
-- **70 phrases** in 9 categories (introducing yourself, politeness,
+- **98 words** in 11 categories: colors, numbers, shapes, fruit, food,
+  drinks, animals, toys, clothing, nature, the farm. Nouns carry article
+  and plural.
+- **84 phrases** in 10 categories (introducing yourself, politeness,
   questions, likes, feelings, playing, giving directions, everyday life,
-  "Ich möchte …" wishes). No pictures: show the text and say it.
+  "Ich möchte …" wishes, on the farm). No pictures: show the text and say it.
 - **Pictures are code**: Canvas 2D drawings, no image files. `drawWord`
   paints any word into any canvas at any size.
 - **No dependencies**, plain ES modules: works with Vite, any bundler, or
@@ -26,7 +27,7 @@ As a dependency straight from GitHub, pinned to a released tag:
 
 ```json
 "dependencies": {
-  "sofis-land-vocab": "github:edwingamboa/sofis-land-vocab#v1.0.0"
+  "sofis-land-vocab": "github:edwingamboa/sofis-land-vocab#v1.1.0"
 }
 ```
 
@@ -78,7 +79,12 @@ import { listPhrases, phraseFor, talkPhrase } from 'sofis-land-vocab';
 
 talkPhrase('wieHeisstDu');      // { key: 'phrase:talk.wieHeisstDu', category: 'kennenlernen', de: 'Wie heißt du?', es: '¿Cómo te llamas?' }
 listPhrases({ category: 'wuensche' });   // "Ich möchte …" sentences
+phraseFor('phrase:farm.kuh');   // { …, category: 'bauernhof', de: 'Die Kuh macht Muh.', es: 'La vaca hace mu.' }
 ```
+
+Keys: `phrase:talk.<id>` (conversations), `phrase:<id>` (wishes),
+`phrase:farm.<id>` (the farm: what animals say and need, what you do for
+them).
 
 "…" marks a gap the speaker fills ("Ich heiße …"). For audio, use the
 browser's speech synthesis with `lang = 'de-DE'` (drop the "…").

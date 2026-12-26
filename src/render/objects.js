@@ -460,3 +460,65 @@ export function flavoredIceCream(ctx,id) {
   ellipse(ctx,-20,10,28,6,C.cream,1.7);
   at(ctx,29,21,.55,INGREDIENTS[id]);
 }
+
+// ---- The farm (der Bauernhof) ----------------------------------------
+// Das Futter: a scoop of grain in a wooden trough.
+export function feed(ctx) {
+  shadow(ctx, 0, 40, 46);
+  for (let i = 0; i < 22; i++) {
+    const x = -34 + (i * 37) % 68, y = -6 - ((i * 13) % 14);
+    ellipse(ctx, x, y, 4, 3, i % 3 ? '#e8bf5c' : '#d29a3a', 1.2);
+  }
+  polygon(ctx, [[-46, -2], [46, -2], [36, 34], [-36, 34]], '#b07a4f');
+  line(ctx, [[-42, 12], [42, 12]], '#8a5d3c', 2.5);
+  rect(ctx, -40, 32, 10, 8, '#8a5d3c', 2, 2); rect(ctx, 30, 32, 10, 8, '#8a5d3c', 2, 2);
+}
+// Das Heu: a square bale with two strings and loose stalks.
+export function hay(ctx) {
+  shadow(ctx, 0, 40, 50);
+  rect(ctx, -46, -24, 92, 62, '#e9c467', 8);
+  for (const y of [-10, 6, 22]) line(ctx, [[-40, y], [40, y + 3]], '#c99a3d', 1.6);
+  line(ctx, [[-18, -24], [-18, 38]], '#9c5b34', 3); line(ctx, [[18, -24], [18, 38]], '#9c5b34', 3);
+  for (const [x, a] of [[-34, -0.5], [-8, 0.3], [26, -0.2], [40, 0.6]]) line(ctx, [[x, -24], [x + Math.sin(a) * 12, -38]], '#d9b14e', 2.2);
+}
+// Der Eimer: a metal bucket full of water.
+export function bucket(ctx) {
+  shadow(ctx, 0, 42, 38);
+  curve(ctx, [-34, -22], [0, -66], [34, -22], C.line, 3);
+  polygon(ctx, [[-36, -22], [36, -22], [28, 40], [-28, 40]], '#b9c3c9');
+  ellipse(ctx, 0, -22, 36, 9, '#9fb0ba');
+  ellipse(ctx, 0, -21, 31, 6, '#76b9d8', 1.6);
+  line(ctx, [[-32, 4], [32, 4]], '#93a2ab', 2);
+  ellipse(ctx, -10, -22, 7, 2, 'rgba(255,255,255,.7)', 0);
+}
+// Der Schwamm: a yellow sponge with holes and soap bubbles.
+export function sponge(ctx) {
+  shadow(ctx, 0, 34, 44);
+  rect(ctx, -42, -8, 84, 40, '#f3d34f', 10);
+  rect(ctx, -42, -8, 84, 13, '#7fbf6b', 6);
+  for (const [x, y] of [[-26, 16], [-6, 22], [14, 14], [30, 24], [-16, 28]]) ellipse(ctx, x, y, 3.5, 3, '#d9b13a', 1.2);
+  for (const [x, y, r] of [[-18, -26, 10], [6, -36, 7], [24, -22, 12], [-34, -40, 6]]) {
+    ellipse(ctx, x, y, r, r, 'rgba(214,239,250,.75)', 1.6);
+    ellipse(ctx, x - r * .35, y - r * .35, r * .25, r * .2, '#fff', 0);
+  }
+}
+// Der Traktor: a red tractor with a big back wheel.
+export function tractor(ctx) {
+  shadow(ctx, 0, 44, 52);
+  rect(ctx, -8, -38, 34, 40, '#e65e50', 4);
+  rect(ctx, -2, -32, 22, 18, '#b6e2f1', 3, 2);
+  rect(ctx, -50, -6, 96, 26, '#e65e50', 6);
+  rect(ctx, 34, -26, 6, 22, '#5b5f66', 2, 2);
+  ellipse(ctx, 20, 24, 22, 22, '#3b3f46'); ellipse(ctx, 20, 24, 10, 10, '#efb94f');
+  ellipse(ctx, -34, 30, 14, 14, '#3b3f46'); ellipse(ctx, -34, 30, 6, 6, '#efb94f');
+}
+// Die Scheune: a red barn with a white cross on its doors.
+export function barn(ctx) {
+  shadow(ctx, 0, 46, 54);
+  polygon(ctx, [[-48, -8], [0, -50], [48, -8], [48, 44], [-48, 44]], '#c9483e');
+  polygon(ctx, [[-54, -6], [0, -56], [54, -6], [48, -2], [0, -46], [-48, -2]], '#fffaf0', 2);
+  rect(ctx, -22, 6, 44, 38, '#a33a31', 2);
+  line(ctx, [[-22, 6], [22, 44]], '#fffaf0', 3); line(ctx, [[22, 6], [-22, 44]], '#fffaf0', 3);
+  line(ctx, [[0, 6], [0, 44]], C.line, 2);
+  rect(ctx, -8, -30, 16, 14, '#efb94f', 2, 2);
+}

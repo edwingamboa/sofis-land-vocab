@@ -5,7 +5,8 @@
 //
 // A phrase: { key, category, de, es }. "…" marks a gap the speaker fills
 // ("Ich heiße …"). Conversation phrases are "phrase:talk.<id>"; the daily
-// wishes ("Ich möchte …") are "phrase:<id>".
+// wishes ("Ich möchte …") are "phrase:<id>"; the farm's are "phrase:farm.<id>"
+// (what animals need, what you do for them, what they say).
 // Wording conventions: Sofis Land docs/VocabularyList.md (A1).
 
 export const PHRASE_CATEGORIES = [
@@ -18,10 +19,12 @@ export const PHRASE_CATEGORIES = [
   { id: 'weg', de: 'der Weg', es: 'indicar el camino' },
   { id: 'alltag', de: 'der Alltag', es: 'el día a día' },
   { id: 'wuensche', de: 'Wünsche', es: 'deseos (Ich möchte …)' },
+  { id: 'bauernhof', de: 'auf dem Bauernhof', es: 'en la granja' },
 ];
 
 const t = (category, id, de, es) => ({ key: `phrase:talk.${id}`, category, de, es });
 const w = (id, de, es) => ({ key: `phrase:${id}`, category: 'wuensche', de, es });
+const f = (id, de, es) => ({ key: `phrase:farm.${id}`, category: 'bauernhof', de, es });
 
 export const PHRASES = [
   // kennenlernen
@@ -103,6 +106,21 @@ export const PHRASES = [
   w("milch", "Ich möchte Milch trinken.", "Me gustaría beber leche."),
   w("saft", "Ich möchte Saft trinken.", "Me gustaría beber jugo."),
   w("tee", "Ich möchte Tee trinken.", "Me gustaría beber té."),
+  // bauernhof
+  f('hunger', '… hat Hunger.', '… tiene hambre.'),
+  f('durst', '… hat Durst.', '… tiene sed.'),
+  f('schmutzig', '… ist schmutzig.', '… está sucio.'),
+  f('traurig', '… ist traurig.', '… está triste.'),
+  f('fuettern', 'füttern', 'dar de comer'),
+  f('wasserGeben', 'Wasser geben', 'dar agua'),
+  f('baden', 'baden', 'bañar'),
+  f('streicheln', 'streicheln', 'acariciar'),
+  f('kuh', 'Die Kuh macht Muh.', 'La vaca hace mu.'),
+  f('schwein', 'Das Schwein macht Oink oink.', 'El cerdo hace oinc oinc.'),
+  f('schaf', 'Das Schaf macht Mäh.', 'La oveja hace bee.'),
+  f('huhn', 'Das Huhn macht Gack gack.', 'La gallina hace co-co.'),
+  f('pferd', 'Das Pferd macht Wieher.', 'El caballo hace jiii.'),
+  f('ziege', 'Die Ziege macht Meck meck.', 'La cabra hace mee.'),
 ];
 
 const byKey = new Map(PHRASES.map((p) => [p.key, p]));

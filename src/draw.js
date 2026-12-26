@@ -29,6 +29,8 @@ const OBJECTS = {
   'toy:ball': O.ball, 'toy:puppe': O.doll, 'toy:auto': (c) => O.toyCar(c), 'toy:bauklotze': O.blocks,
   'toy:teddybaer': (c) => drawPlush(c, 'teddybaer', PLUSH_FUR.teddybaer, 0, 0, 104),
   'nature:pflanze': O.pottedPlant, 'nature:busch': O.shrub,
+  'farm:scheune': O.barn, 'farm:traktor': O.tractor, 'farm:heu': O.hay, 'farm:futter': O.feed,
+  'farm:eimer': O.bucket, 'farm:schwamm': O.sponge,
 };
 
 function paintSwatch(ctx, hex) {

@@ -43,6 +43,32 @@ export function drawTvAnimal(ctx, id, x, y, scale = 1) {
     } else if(!tall)eye(15,-29);
     if(id==='huhn'){for(const x of [0,9,18])oval(x,-49,6,9,'#d9564c');oval(29,-5,5,9,'#d9564c');}
     if(id==='papagei')polygon([[-25,14],[-48,51],[-10,28]],'#3b86bf');
+  } else if(id==='pferd') {
+    // Taller than the cow: long legs, a long neck and face, a dark mane and tail.
+    const color='#b07a4f', mane='#5b3a2a';
+    line([[-36,-6],[-52,6],[-50,30]],mane,9);
+    for(const x of [-26,-12,14,26])line([[x,14],[x,52]],'#8a5d3c',8);
+    for(const x of [-26,-12,14,26])line([[x,50],[x,54]],'#3b2a1f',8);
+    oval(-6,0,38,23,color);
+    polygon([[16,-12],[30,-46],[44,-40],[30,-4]],color);
+    oval(46,-38,19,11,color,);
+    oval(58,-34,8,7,'#c99a73');oval(60,-35,1.8,2.4,'#3b2a1f');
+    polygon([[30,-52],[34,-66],[40,-50]],color);
+    line([[20,-14],[28,-44],[34,-54]],mane,7);
+    eye(44,-42);
+  } else if(id==='ziege') {
+    // Smaller and leaner: pale grey, two curved horns and a little beard.
+    const color='#e9e4da';
+    line([[-36,-8],[-44,-18]],color,5);
+    for(const x of [-22,-10,14,24])line([[x,12],[x,42]],'#8b7b70',6);
+    oval(-4,0,34,20,color);
+    oval(30,-22,15,17,color);
+    ctx.strokeStyle='#a08a6b';ctx.lineWidth=5;ctx.lineCap='round';
+    for(const dx of [-4,4]){ctx.beginPath();ctx.moveTo(26+dx,-36);ctx.quadraticCurveTo(18+dx,-54,8+dx,-46);ctx.stroke();}
+    oval(14,-30,9,4,color);oval(44,-30,8,4,color);
+    polygon([[36,-8],[42,6],[46,-8]],'#cfc6b8');
+    oval(40,-14,9,7,'#f2d6d0');
+    eye(28,-26);eye(38,-26);
   } else {
     const color={kuh:'#f9f2df',schwein:'#eaa1a4',schaf:'#f7f0dc'}[id];
     for(const x of [-26,-12,17,30])line([[x,17],[x,45]],'#795b50',8);
