@@ -10,12 +10,12 @@ know what the player already practiced elsewhere.
 - **105 words** in 12 categories: colors, numbers, shapes, fruit, food,
   drinks, animals, toys, clothing, nature, the farm, the garden (flowers
   and vegetables). Nouns carry article and plural.
-- **219 phrases** in 16 categories: introducing yourself, politeness,
+- **231 phrases** in 17 categories: introducing yourself, politeness,
   questions, likes, feelings, playing, giving directions, everyday life,
   "Ich möchte …" wishes, on the farm, encouragement (cards and "Ich …"
   affirmations), answering news ("Gute Besserung!"), everyday activities
   ("Zähne putzen"), the weather and seasons, furniture, and what things
-  look like (patterns and motifs). No pictures: show the text and say it.
+  look like (patterns and motifs), the body. No pictures: show the text and say it.
   Words that have no picture yet (das Bett, gestreift) are phrases too.
 - **Pictures are code**: Canvas 2D drawings, no image files. `drawWord`
   paints any word into any canvas at any size.
@@ -101,6 +101,7 @@ Keys:
 | `phrase:weather.<id>` | `wetter` | Es regnet. / der Winter |
 | `phrase:home.<id>` | `zuhause` | das Bett |
 | `phrase:look.<id>` | `aussehen` | gestreift, die Krone |
+| `phrase:body.<id>` | `koerper` | der Kopf, die Hand |
 
 A phrase can have `aliases` like a word: other keys that name it in an
 app's journal (Sofis Land's `activity:zaehnePutzen`, `furniture:bed`).

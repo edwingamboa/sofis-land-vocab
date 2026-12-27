@@ -13,6 +13,7 @@
 // - "phrase:news.<id>": what you answer to news ("Gute Besserung!").
 // - "phrase:do.<id>": everyday activities as infinitives ("Zähne putzen").
 // - "phrase:weather.<id>": the weather and the seasons.
+// - "phrase:body.<id>": the parts of the body (der Kopf, die Hand).
 // - "phrase:home.<id>": furniture; "phrase:look.<id>": what a thing looks
 //   like (patterns and motifs: gestreift, mit Sternen).
 // Words without a picture are phrases too: a word with a picture is in
@@ -37,6 +38,7 @@ export const PHRASE_CATEGORIES = [
   { id: 'wetter', de: 'das Wetter', es: 'el tiempo y las estaciones' },
   { id: 'zuhause', de: 'die Möbel', es: 'los muebles' },
   { id: 'aussehen', de: 'wie etwas aussieht', es: 'estampados y motivos' },
+  { id: 'koerper', de: 'der Körper', es: 'el cuerpo' },
 ];
 
 const t = (category, id, de, es) => ({ key: `phrase:talk.${id}`, category, de, es });
@@ -44,6 +46,7 @@ const w = (id, de, es) => ({ key: `phrase:${id}`, category: 'wuensche', de, es }
 const f = (id, de, es) => ({ key: `phrase:farm.${id}`, category: 'bauernhof', de, es });
 const kind = (prefix, category) => (id, de, es, aliases) => ({ key: `phrase:${prefix}.${id}`, category, de, es, ...(aliases ? { aliases } : {}) });
 const card = kind('card', 'mutmacher'), ich = kind('ich', 'mutmacher'), news = kind('news', 'reagieren');
+const body = kind('body', 'koerper');
 const wetter = kind('weather', 'wetter'), home = kind('home', 'zuhause'), look = kind('look', 'aussehen');
 // Activities are journaled by Sofis Land as "activity:<id>".
 const d = (id, de, es, aliases = [`activity:${id}`]) => ({ key: `phrase:do.${id}`, category: 'taetigkeiten', de, es, aliases });
@@ -258,6 +261,8 @@ export const PHRASES = [
   d("kleidungKaufen", "Kleidung kaufen", "comprar ropa"),
   d("kostuemeKaufen", "Kostüme kaufen", "comprar disfraces", ["activity:disfracesKaufen"]),
   d("eisEssen", "ein Eis essen", "comer un helado"),
+  d("zurAerztinGehen", "zur Ärztin gehen", "ir a la doctora"),
+  d("fotosMachen", "Fotos machen", "hacer fotos"),
   // wetter
   wetter('sonnig', 'Die Sonne scheint.', 'Hace sol.'),
   wetter('bewoelkt', 'Es ist bewölkt.', 'Está nublado.'),
@@ -286,6 +291,17 @@ export const PHRASES = [
   look('herz', 'das Herz', 'el corazón', ['pattern:herz']),
   look('blume', 'die Blume', 'la flor', ['pattern:blume']),
   look('krone', 'die Krone', 'la corona'),
+  // koerper
+  body('kopf', 'der Kopf', 'la cabeza'),
+  body('auge', 'das Auge', 'el ojo'),
+  body('ohr', 'das Ohr', 'la oreja'),
+  body('nase', 'die Nase', 'la nariz'),
+  body('mund', 'der Mund', 'la boca'),
+  body('arm', 'der Arm', 'el brazo'),
+  body('hand', 'die Hand', 'la mano'),
+  body('bauch', 'der Bauch', 'la barriga'),
+  body('bein', 'das Bein', 'la pierna'),
+  body('fuss', 'der Fuß', 'el pie'),
 ];
 
 const byKey = new Map(PHRASES.flatMap((p) => [[p.key, p], ...(p.aliases ?? []).map((a) => [a, p])]));
