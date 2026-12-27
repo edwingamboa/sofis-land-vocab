@@ -10,10 +10,15 @@ import { drawCountingHand } from './render/countingHand.js';
 import { drawRestaurantDish } from './render/restaurant.js';
 import { drawFruit, drawShape, TEACHING_FRUITS } from './render/teaching.js';
 import * as O from './render/objects.js';
+import { drawFlowerBloom } from './render/flowers.js';
+import { drawVegetable } from './render/vegetables.js';
 
 // Before a color is chosen, things are drawn in this neutral teal (not one
 // of the ten taught colors).
 export const NEUTRAL = '#459e9d';
+
+// Garden flowers in their most usual color (red rose, pink tulip, yellow sunflower).
+const FLOWER_HEX = { rose: '#e5484d', tulpe: '#f48fb1', sonnenblume: '#f5b942' };
 
 const PLUSH_FUR = { hase: '#f4eee4', fuchs: '#e8792f', panda: '#34383b', pinguin: '#69a9dc', teddybaer: '#bd8655' };
 
@@ -55,6 +60,10 @@ function paint(ctx, word) {
       else drawTvAnimal(ctx, id, 0, 0, 0.8);
       return;
     case 'clothing': paintItemIcon(ctx, id, NEUTRAL, 120); return;
+    case 'garden':
+      if (FLOWER_HEX[id]) { ctx.translate(-60, -60); drawFlowerBloom(ctx, id, FLOWER_HEX[id], 120); }
+      else drawVegetable(ctx, id, 0, 4, 120);
+      return;
   }
 }
 

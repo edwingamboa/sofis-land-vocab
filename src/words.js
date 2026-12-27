@@ -26,6 +26,7 @@ export const CATEGORIES = [
   { id: 'clothing', de: 'die Kleidung', es: 'ropa' },
   { id: 'nature', de: 'die Natur', es: 'naturaleza' },
   { id: 'farm', de: 'der Bauernhof', es: 'la granja' },
+  { id: 'garden', de: 'der Garten', es: 'el jardín' },
 ];
 
 // [id, article, noun, plural, es, extra]
@@ -44,7 +45,7 @@ export const WORDS = [
   noun('shape', 'kreis', 'der', 'Kreis', 'Kreise', 'el círculo'),
   noun('shape', 'quadrat', 'das', 'Quadrat', 'Quadrate', 'el cuadrado'),
   noun('shape', 'dreieck', 'das', 'Dreieck', 'Dreiecke', 'el triángulo'),
-  noun('shape', 'stern', 'der', 'Stern', 'Sterne', 'la estrella', { aliases: ['squishyShape:stern'] }),
+  noun('shape', 'stern', 'der', 'Stern', 'Sterne', 'la estrella', { aliases: ['squishyShape:stern', 'pattern:stern'] }),
 
   noun('fruit', 'apfel', 'der', 'Apfel', 'Äpfel', 'la manzana'),
   noun('fruit', 'banane', 'die', 'Banane', 'Bananen', 'el plátano'),
@@ -118,6 +119,14 @@ export const WORDS = [
   noun('farm', 'futter', 'das', 'Futter', null, 'el pienso'),
   noun('farm', 'eimer', 'der', 'Eimer', 'Eimer', 'el cubo'),
   noun('farm', 'schwamm', 'der', 'Schwamm', 'Schwämme', 'la esponja'),
+
+  noun('garden', 'rose', 'die', 'Rose', 'Rosen', 'la rosa', { aliases: ['flower:rose'] }),
+  noun('garden', 'tulpe', 'die', 'Tulpe', 'Tulpen', 'el tulipán', { aliases: ['flower:tulpe'] }),
+  noun('garden', 'sonnenblume', 'die', 'Sonnenblume', 'Sonnenblumen', 'el girasol', { aliases: ['flower:sonnenblume'] }),
+  noun('garden', 'karotte', 'die', 'Karotte', 'Karotten', 'la zanahoria', { aliases: ['vegetable:karotte'] }),
+  noun('garden', 'tomate', 'die', 'Tomate', 'Tomaten', 'el tomate', { aliases: ['vegetable:tomate'] }),
+  noun('garden', 'kartoffel', 'die', 'Kartoffel', 'Kartoffeln', 'la papa', { aliases: ['vegetable:kartoffel'] }),
+  noun('garden', 'salat', 'der', 'Salat', 'Salate', 'la lechuga', { aliases: ['vegetable:salat'] }),
 ];
 
 const byKey = new Map();

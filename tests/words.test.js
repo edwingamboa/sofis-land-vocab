@@ -31,6 +31,8 @@ test('aliases resolve to their word and never clash', () => {
   assert.equal(resolveKey('lunchRecipes:suppe'), 'food:suppe');
   assert.equal(wordFor('plush:hase').de, 'der Hase');
   assert.equal(resolveKey('activity:schlafen'), null);
+  assert.equal(resolveKey('flower:rose'), 'garden:rose');
+  assert.equal(resolveKey('vegetable:salat'), 'garden:salat');
 });
 
 test('listing and random picks', () => {

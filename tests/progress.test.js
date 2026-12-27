@@ -10,7 +10,7 @@ function memoryStorage() {
 test('each app writes its own counts; totals add up; rewriting never double counts', () => {
   const storage = memoryStorage();
   const land = createProgress('sofis-land', storage), memory = createProgress('memory', storage);
-  land.setAppProgress(new Map([['recipes:suppe', { seen: 3, correct: 2 }], ['lunchRecipes:suppe', { seen: 5, wrong: 1 }], ['activity:schlafen', { seen: 9 }]]));
+  land.setAppProgress(new Map([['recipes:suppe', { seen: 3, correct: 2 }], ['lunchRecipes:suppe', { seen: 5, wrong: 1 }], ['activity:eisArbeiten', { seen: 9 }]]));
   land.setAppProgress([['recipes:suppe', { seen: 3, correct: 2 }], ['lunchRecipes:suppe', { seen: 5, wrong: 1 }]]);
   memory.record('food:suppe', { correct: true });
   const soup = memory.word('food:suppe');
@@ -18,7 +18,7 @@ test('each app writes its own counts; totals add up; rewriting never double coun
   assert.deepEqual(soup.apps.sort(), ['memory', 'sofis-land']);
   assert.equal(land.words({ elsewhere: true }).length, 1);
   assert.equal(memory.words({ elsewhere: true }).length, 1);
-  assert.ok(!JSON.parse(storage.getItem(PROGRESS_KEY)).words['activity:schlafen']);
+  assert.ok(!JSON.parse(storage.getItem(PROGRESS_KEY)).words['activity:eisArbeiten']);
 });
 
 test('broken or missing storage never throws', () => {

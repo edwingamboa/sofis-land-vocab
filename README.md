@@ -7,12 +7,16 @@ any other game of the universe (memory, vocabulary quizzes…) can use it the
 same way, so all apps teach the same words, draw them the same way and
 know what the player already practiced elsewhere.
 
-- **98 words** in 11 categories: colors, numbers, shapes, fruit, food,
-  drinks, animals, toys, clothing, nature, the farm. Nouns carry article
-  and plural.
-- **84 phrases** in 10 categories (introducing yourself, politeness,
+- **105 words** in 12 categories: colors, numbers, shapes, fruit, food,
+  drinks, animals, toys, clothing, nature, the farm, the garden (flowers
+  and vegetables). Nouns carry article and plural.
+- **219 phrases** in 16 categories: introducing yourself, politeness,
   questions, likes, feelings, playing, giving directions, everyday life,
-  "Ich möchte …" wishes, on the farm). No pictures: show the text and say it.
+  "Ich möchte …" wishes, on the farm, encouragement (cards and "Ich …"
+  affirmations), answering news ("Gute Besserung!"), everyday activities
+  ("Zähne putzen"), the weather and seasons, furniture, and what things
+  look like (patterns and motifs). No pictures: show the text and say it.
+  Words that have no picture yet (das Bett, gestreift) are phrases too.
 - **Pictures are code**: Canvas 2D drawings, no image files. `drawWord`
   paints any word into any canvas at any size.
 - **No dependencies**, plain ES modules: works with Vite, any bundler, or
@@ -70,7 +74,9 @@ randomWords(8, {}, seededRandom);                           // repeatable with y
   `sofis-land-vocab/render/shapes.js` (primitives), `items.js` (clothing,
   any color: `drawItemIcon(ctx, id, hex, size)`), `plushies.js`,
   `tvAnimals.js`, `objects.js`, `teaching.js`, `restaurant.js`,
-  `countingHand.js`.
+  `countingHand.js`, `flowers.js` (any flower color and growth stage:
+  `drawFlower(ctx, x, y, id, hex, stage)`, `drawFlowerIcon`, `BLOOM_STAGE`),
+  `vegetables.js` (`drawVegetablePlant` by stage, `drawVegetable`).
 
 ## Phrases
 
@@ -82,9 +88,23 @@ listPhrases({ category: 'wuensche' });   // "Ich möchte …" sentences
 phraseFor('phrase:farm.kuh');   // { …, category: 'bauernhof', de: 'Die Kuh macht Muh.', es: 'La vaca hace mu.' }
 ```
 
-Keys: `phrase:talk.<id>` (conversations), `phrase:<id>` (wishes),
-`phrase:farm.<id>` (the farm: what animals say and need, what you do for
-them).
+Keys:
+
+| Key | Category | Example |
+| --- | --- | --- |
+| `phrase:talk.<id>` | conversations (8 categories) | Wie heißt du? |
+| `phrase:<id>` | `wuensche` | Ich möchte schlafen. |
+| `phrase:farm.<id>` | `bauernhof` | … hat Hunger. |
+| `phrase:card.<id>`, `phrase:ich.<id>` | `mutmacher` | Du schaffst das! / Ich bin mutig. |
+| `phrase:news.<id>` | `reagieren` | Gute Besserung! |
+| `phrase:do.<id>` | `taetigkeiten` | Zähne putzen |
+| `phrase:weather.<id>` | `wetter` | Es regnet. / der Winter |
+| `phrase:home.<id>` | `zuhause` | das Bett |
+| `phrase:look.<id>` | `aussehen` | gestreift, die Krone |
+
+A phrase can have `aliases` like a word: other keys that name it in an
+app's journal (Sofis Land's `activity:zaehnePutzen`, `furniture:bed`).
+`phraseFor` and the shared progress resolve them.
 
 "…" marks a gap the speaker fills ("Ich heiße …"). For audio, use the
 browser's speech synthesis with `lang = 'de-DE'` (drop the "…").
@@ -109,8 +129,8 @@ progress.words({ elsewhere: true });   // practiced in other apps: good review c
   `{ version: 1, words: { key: { appId: { seen, correct, wrong, last } } } }`.
   Each app writes only its own counts, so writing again never double counts.
 - Only universe words and phrases are stored. Keys of an app's own catalog
-  that name a universe word (Sofis Land's `recipes:suppe`) are resolved
-  through the word's `aliases`.
+  that name a universe word or phrase (Sofis Land's `recipes:suppe`,
+  `activity:schlafen`) are resolved through their `aliases`.
 - Apps on another origin (another domain, `localhost`) have their own
   storage: progress is shared only between apps served from the same origin.
 - Storage that is missing, full or corrupt never throws.
