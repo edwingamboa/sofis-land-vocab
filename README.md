@@ -76,7 +76,7 @@ randomWords(8, {}, seededRandom);                           // repeatable with y
   `sofis-land-vocab/render/shapes.js` (primitives), `items.js` (clothing,
   any color: `drawItemIcon(ctx, id, hex, size)`), `plushies.js`,
   `tvAnimals.js`, `objects.js`, `teaching.js`, `restaurant.js`,
-  `countingHand.js`, `flowers.js` (any flower color and growth stage:
+  `countingHand.js` (fingers counted the German way, thumb first), `flowers.js` (any flower color and growth stage:
   `drawFlower(ctx, x, y, id, hex, stage)`, `drawFlowerIcon`, `BLOOM_STAGE`),
   `vegetables.js` (`drawVegetablePlant` by stage, `drawVegetable`).
 
