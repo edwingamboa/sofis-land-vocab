@@ -34,3 +34,14 @@ test('aliases draw too; unknown keys draw nothing', () => {
   assert.equal(ctx.calls.length, 0);
   assert.equal(hasPicture('toys:ball'), true);
 });
+
+test('a counting hand can be caught mid-count: fingers rise one at a time', async () => {
+  const { countingFingers, thumbLift, drawCountingHand } = await import('../src/render/countingHand.js');
+  assert.equal(thumbLift(0.5), 0.5);
+  assert.deepEqual(countingFingers(2.5).map((f) => f.lift), [1, 0.5, 0, 0]);
+  assert.deepEqual(countingFingers(3).map((f) => f.raised), [true, true, false, false]);
+  for (const count of [0, 0.4, 1, 2.5, 4]) {
+    const ctx = fakeContext(); drawCountingHand(ctx, count, 0, 0);
+    assert.equal(ctx.calls.filter((c) => c === 'save').length, ctx.calls.filter((c) => c === 'restore').length);
+  }
+});
