@@ -264,6 +264,7 @@ export const PHRASES = [
   d("eisEssen", "ein Eis essen", "comer un helado"),
   d("zurAerztinGehen", "zur Ärztin gehen", "ir a la doctora"),
   d("fotosMachen", "Fotos machen", "hacer fotos"),
+  d("imFlussSchwimmen", "im Fluss schwimmen", "nadar en el río"),
   // wetter
   wetter('sonnig', 'Die Sonne scheint.', 'Hace sol.'),
   wetter('bewoelkt', 'Es ist bewölkt.', 'Está nublado.'),
