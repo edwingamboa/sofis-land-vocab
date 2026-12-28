@@ -68,6 +68,7 @@ export const PHRASES = [
   t("hoeflichkeit", "guterAppetit", "Guten Appetit!", "¡Buen provecho!"),
   t("hoeflichkeit", "darfIch", "Darf ich es sehen?", "¿Puedo verlo?"),
   t("hoeflichkeit", "helfen", "Kannst du mir helfen?", "¿Me puedes ayudar?"),
+  t("hoeflichkeit", "kannIchHelfen", "Kann ich helfen?", "¿Puedo ayudar?"),
   // fragen
   t("fragen", "wieSpaet", "Wie spät ist es?", "¿Qué hora es?"),
   t("fragen", "wieIstDasWetter", "Wie ist das Wetter?", "¿Qué tiempo hace?"),
