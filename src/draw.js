@@ -20,6 +20,10 @@ export const NEUTRAL = '#459e9d';
 // Garden flowers in their most usual color (red rose, pink tulip, yellow sunflower).
 const FLOWER_HEX = { rose: '#e5484d', tulpe: '#f48fb1', sonnenblume: '#f5b942' };
 
+// Tall heads (the horse's ears, the unicorn's horn) sit a little lower so
+// the picture stays inside its square.
+const ANIMAL_DROP = { pferd: 8, einhorn: 10 };
+
 const PLUSH_FUR = { hase: '#f4eee4', fuchs: '#e8792f', panda: '#34383b', pinguin: '#69a9dc', teddybaer: '#bd8655' };
 
 // Objects authored in a centered 120-unit square (objects.js).
@@ -30,7 +34,6 @@ const OBJECTS = {
   'drink:wasser': O.water, 'drink:milch': O.milk, 'drink:saft': O.juice, 'drink:tee': O.tea,
   'fruit:zitrone': (c) => O.citrus(c, true), 'fruit:himbeere': O.raspberry, 'fruit:kokosnuss': O.coconut,
   'animal:hund': (c) => O.pet(c, 'dog'), 'animal:katze': (c) => O.pet(c, 'cat'),
-  'animal:dinosaurier': O.dinosaur, 'animal:einhorn': O.unicorn,
   'toy:ball': O.ball, 'toy:puppe': O.doll, 'toy:auto': (c) => O.toyCar(c), 'toy:bauklotze': O.blocks,
   'toy:teddybaer': (c) => drawPlush(c, 'teddybaer', PLUSH_FUR.teddybaer, 0, 0, 104),
   'nature:pflanze': O.pottedPlant, 'nature:busch': O.shrub,
@@ -56,8 +59,8 @@ function paint(ctx, word) {
     case 'fruit': if (TEACHING_FRUITS.includes(id)) drawFruit(ctx, id, 0, 0, 0.8); return;
     case 'food': drawRestaurantDish(ctx, id, 0, 0, 110); return;
     case 'animal':
-      if (PLUSH_FUR[id]) drawPlush(ctx, id, PLUSH_FUR[id], 0, 0, 88);
-      else drawTvAnimal(ctx, id, 0, 0, 0.8);
+      if (PLUSH_FUR[id]) drawPlush(ctx, id, PLUSH_FUR[id], 0, id === 'hase' ? 8 : 0, id === 'hase' ? 82 : 88);
+      else drawTvAnimal(ctx, id, 0, ANIMAL_DROP[id] ?? 0, 0.8);
       return;
     case 'clothing': paintItemIcon(ctx, id, NEUTRAL, 120); return;
     case 'garden':

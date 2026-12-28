@@ -23,7 +23,9 @@ know what the player already practiced elsewhere.
   straight in the browser.
 
 Browse everything in the gallery: open `gallery/index.html` through any
-static server (it is also deployed to this repo's GitHub Pages).
+static server (it is also deployed to this repo's GitHub Pages). Each word
+there has a «PNG para imprimir» button: the drawing alone at 2400 px
+(20 cm at 300 ppi) on a transparent background, for books and print.
 
 ## Install
 
@@ -141,11 +143,19 @@ progress.words({ elsewhere: true });   // practiced in other apps: good review c
 - **Keys are forever.** Saved progress uses them. Never rename or reuse a
   key; to retire a word, keep it (or add its old key as an alias).
 - New words need a picture (`drawWord` must paint it) and pass the tests;
-  check them in the gallery at a small size.
+  check them in the gallery at a small size and at print size.
+- **Book-ready pictures.** Every drawing must hold up printed large, next
+  to the others: one brown outline (`outlineColor`) about 2.6 units wide
+  in the 120-unit square, flat fills with at most a soft shade or glint,
+  rounded friendly shapes. Animals share the plushies' face (dark eyes with
+  a white glint, a soft blush); four-legged animals stand on one ground
+  line (`tvAnimals.js`). Clothing is laid flat, front view, on one shared
+  silhouette per kind (`items.js`: tops, trousers); a fabric pattern lands
+  on the torso. Keep the whole drawing inside its square.
 - German at A1, nouns with article and plural, the conventions of Sofis
   Land's `docs/VocabularyList.md`. Spanish is the help language.
-- Release: bump `version` in `package.json` (minor for new words or
-  phrases, major for a breaking API change) and push to `main`. The
+- Release: bump `version` in `package.json` (minor for new words,
+  phrases or redrawn pictures, major for a breaking API change) and push to `main`. The
   Release workflow (`.github/workflows/release.yml`) runs the tests, tags
   `vX.Y.Z` and publishes the GitHub release by itself; then update the tag
   in each app. Never tag by hand.

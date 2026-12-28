@@ -4,6 +4,7 @@
 // Rules: Sofis Land docs/ArtStyle.md §9 — the object itself, never a
 // near match; containers stay subordinate to the food.
 import { roundRect, outlineColor } from './shapes.js';
+import { drawTvAnimal } from './tvAnimals.js';
 
 export const C = {
   line: outlineColor, cream: '#fbf3e6', paper: '#fffaf0', teal: '#459e9d',
@@ -133,9 +134,25 @@ export function pistachio(ctx) {
   }
 }
 export function raspberry(ctx) {
-  for (const [x,y] of [[-10,-8],[2,-12],[13,-6],[-14,4],[-2,1],[10,6],[-8,15],[4,16]]) ellipse(ctx,x,y+6,8,8,'#d9476a',1.6);
-  for (const [x,y] of [[-6,-2],[6,-6],[2,10]]) ellipse(ctx,x,y+6,2,2,'#f5a0b4',0);
-  polygon(ctx,[[-10,-14],[0,-24],[10,-14],[0,-10]],C.leaf,1.6);
+  // Die Himbeere: a cone of round drupelets with a glint each, a leafy cap
+  // and a stem; a second berry beside it, so it reads at a glance.
+  const berry = (bx, by, s) => {
+    ctx.save(); ctx.translate(bx, by); ctx.scale(s, s);
+    const rows = [[-12, 12, 4], [-15, 15, 5], [-13, 13, 4], [-9, 9, 3], [-4, 4, 2]];
+    rows.forEach(([x0, x1, n], r) => {
+      const y = -12 + r * 9;
+      for (let i = 0; i < n; i++) {
+        const x = n === 1 ? 0 : x0 + (x1 - x0) * i / (n - 1);
+        ellipse(ctx, x, y, 6.4, 6.4, '#d9476a', 1.6);
+        ellipse(ctx, x - 2, y - 2, 1.6, 1.6, '#f5a0b4', 0);
+      }
+    });
+    for (const a of [-0.9, -0.3, 0.3, 0.9]) ellipse(ctx, Math.sin(a) * 10, -20 + Math.abs(a) * 2, 7, 3.4, C.leaf, 1.4, a);
+    rect(ctx, -1.5, -32, 3, 10, '#6f9b52', 1.5, 1.2);
+    ctx.restore();
+  };
+  berry(14, 6, 0.8);
+  berry(-10, 2, 1.1);
 }
 export function vanilla(ctx) {
   for(const offset of [-5,8]) {
@@ -395,18 +412,39 @@ export function blocks(ctx) {
   rect(ctx,-44,1,87,14,C.gold,2);rect(ctx,-16,-26,30,27,C.blue,2);
   polygon(ctx,[[-23,-26],[0,-47],[23,-26]],C.leaf,2);
 }
+// Der Hund and die Katze sitting, in the plushies' proportions: a big
+// head, eyes with a glint, a blush. The cat is a grey tabby with a white
+// muzzle and chest; the dog is tan with floppy brown ears and a red collar.
 export function pet(ctx,kind='cat') {
-  const dog=kind==='dog',fill=dog?'#d0a367':C.cream;
-  ellipse(ctx,0,17,20,20,fill,1.8);ellipse(ctx,-10,33,10,5,fill,1.5);ellipse(ctx,12,33,10,5,fill,1.5);
-  curve(ctx,[16,25],[37,22],[29,3],fill,7);
-  if(dog){ellipse(ctx,-22,-10,9,19,C.brown,1.7,.3);ellipse(ctx,22,-10,9,19,C.brown,1.7,-.3);}
-  else{
-    polygon(ctx,[[-23,-10],[-24,-34],[-7,-19]],fill,1.7);
-    polygon(ctx,[[23,-10],[24,-34],[7,-19]],fill,1.7);
+  const dog=kind==='dog', fur=dog?'#d6a66a':'#b7b2ad', light=dog?'#f3dcb8':'#fbf7f0', dark=dog?'#9a6a3f':'#7f7a76', W=2.6;
+  // tail, behind
+  ctx.beginPath(); ctx.moveTo(14,30);
+  if(dog){ctx.quadraticCurveTo(36,30,34,12);}else{ctx.bezierCurveTo(40,34,44,10,32,2);}
+  ctx.lineCap='round'; ctx.strokeStyle=C.line; ctx.lineWidth=11+W; ctx.stroke(); ctx.strokeStyle=fur; ctx.lineWidth=11; ctx.stroke();
+  if(!dog){ctx.strokeStyle=dark;ctx.lineWidth=2.4;for(const [x,y] of [[36,22],[39,13]]){ctx.beginPath();ctx.moveTo(x-5,y-2);ctx.lineTo(x+4,y+2);ctx.stroke();}}
+  // body, chest, front paws
+  ellipse(ctx,0,20,22,20,fur,W);
+  ellipse(ctx,0,23,12,14,light,0);
+  for(const x of [-10,10]){ellipse(ctx,x,38,9,6,fur,W);ellipse(ctx,x,39.5,4.6,3,light,0);}
+  // ears
+  if(dog){for(const side of [-1,1])ellipse(ctx,side*24,-6,7.5,15,dark,W,side*0.3);}
+  else for(const side of [-1,1]){
+    polygon(ctx,[[side*22,-16],[side*24,-42],[side*6,-28]],fur,W);
+    polygon(ctx,[[side*19,-21],[side*20.5,-36],[side*10,-28]],'#f4a9bf',0);
   }
-  ellipse(ctx,0,-7,23,23,fill,1.8);face(ctx,0,-8);
-  ellipse(ctx,0,0,3,2,C.line,0);
-  if(!dog)for(const side of [-1,1])line(ctx,[[side*10,0],[side*28,-2]],C.line,1);
+  // head
+  ellipse(ctx,0,-12,25,22,fur,W);
+  if(!dog){ctx.strokeStyle=dark;ctx.lineWidth=2.6;for(const dx of [-6,0,6]){ctx.beginPath();ctx.moveTo(dx,-33);ctx.lineTo(dx*0.8,-25);ctx.stroke();}
+    for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*24,-14);ctx.lineTo(side*17,-13);ctx.moveTo(side*24,-8);ctx.lineTo(side*18,-8);ctx.stroke();}}
+  ellipse(ctx,0,-3,13,9.5,light,0);
+  for(const side of [-1,1]){ellipse(ctx,side*9,-14,3.4,3.7,C.line,0);ellipse(ctx,side*9+1.2,-15.4,1.2,1.2,'#ffffff',0);ellipse(ctx,side*15,-5,4.4,2.6,'rgba(240,128,128,0.45)',0);}
+  ellipse(ctx,0,-6,dog?4:2.8,dog?3:2,dog?C.line:'#e58a9a',0);
+  ctx.strokeStyle=C.line;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-4,-1.5);ctx.quadraticCurveTo(-2,1.5,0,-2);ctx.quadraticCurveTo(2,1.5,4,-1.5);ctx.stroke();
+  if(!dog){ctx.lineWidth=1.1;for(const side of [-1,1])for(const dy of [-3,1]){ctx.beginPath();ctx.moveTo(side*8,dy-2);ctx.lineTo(side*24,dy-3+(dy>0?3:0));ctx.stroke();}}
+  if(dog){
+    ctx.beginPath();ctx.moveTo(-15,7);ctx.quadraticCurveTo(0,13,15,7);ctx.lineCap='round';ctx.strokeStyle=C.line;ctx.lineWidth=7.6;ctx.stroke();ctx.strokeStyle='#e5484d';ctx.lineWidth=5;ctx.stroke();
+    ellipse(ctx,0,14,3.6,3.6,C.gold,1.6);
+  }
 }
 export function pottedPlant(ctx) {
   line(ctx,[[0,26],[0,-35]],'#377048',3);
@@ -415,39 +453,22 @@ export function pottedPlant(ctx) {
   rect(ctx,-20,16,40,8,'#de9a5b',2,1.7);
 }
 export function shrub(ctx) {
-  rect(ctx,-30,24,60,5,C.brown,1,0);
-  // One outer silhouette, rather than five unconnected green blobs.
-  ctx.beginPath();ctx.moveTo(-33,23);ctx.bezierCurveTo(-46,10,-32,-3,-24,1);
-  ctx.bezierCurveTo(-30,-17,-8,-25,0,-12);ctx.bezierCurveTo(13,-25,31,-9,24,1);
-  ctx.bezierCurveTo(40,-4,45,19,30,23);ctx.closePath();finish(ctx,C.leaf,2);
-  for(const [x,y] of [[-16,9],[0,-4],[18,13]])leaf(ctx,x,y,7,.3,'#7eae66');
+  // Der Busch: a round, leafy bush on a strip of ground, darker leaves
+  // inside the crown and a few red berries.
+  ellipse(ctx, 0, 30, 44, 6, '#b99a72', 1.6);
+  ctx.beginPath(); ctx.moveTo(-36, 28);
+  ctx.bezierCurveTo(-52, 18, -44, -4, -30, -2);
+  ctx.bezierCurveTo(-34, -24, -10, -32, -4, -18);
+  ctx.bezierCurveTo(2, -36, 30, -30, 26, -10);
+  ctx.bezierCurveTo(44, -12, 50, 14, 36, 28);
+  ctx.closePath(); finish(ctx, '#6aa85b', 2.4);
+  for (const [x, y, r] of [[-24, 12, 0.4], [-6, -6, -0.3], [14, 4, 0.5], [26, 16, -0.2], [-12, 18, 0.1], [4, 18, -0.5], [-22, -6, 0.7], [16, -16, -0.6]]) leaf(ctx, x, y, 8, r, '#4f8f45');
+  for (const [x, y] of [[-14, 4], [8, -8], [22, 6], [-2, 12]]) ellipse(ctx, x, y, 3, 3, '#e5484d', 1.2);
 }
-export function unicorn(ctx) {
-  // Full horse silhouette: four outlined legs, long neck, horn and mane.
-  for(const x of [-25,-10,12,25]) {
-    rect(ctx,x-3,12,7,25,C.paper,2,1.5);
-    rect(ctx,x-3,32,7,7,C.lilac,1,1);
-  }
-  curve(ctx,[-31,8],[-49,9],[-43,-13],C.pink,7);
-  ellipse(ctx,-4,9,32,17,C.paper,1.8);
-  polygon(ctx,[[11,8],[10,-21],[23,-33],[32,-20],[29,12]],C.paper,1.8);
-  ellipse(ctx,30,-20,15,11,C.paper,1.8);
-  ellipse(ctx,19,-34,4,9,C.paper,1.5,-.25);
-  polygon(ctx,[[29,-29],[36,-49],[37,-25]],C.gold,1.5);
-  curve(ctx,[17,-30],[3,-22],[11,0],C.lilac,7);
-  ellipse(ctx,30,-23,2,3,C.line,0);
-  curve(ctx,[34,-14],[39,-11],[43,-15],C.line,1.2);
-}
-export function dinosaur(ctx) {
-  for(const x of [-14,7])rect(ctx,x,12,9,27,'#75a36c',3,1.8);
-  ctx.beginPath();ctx.moveTo(22,5);ctx.quadraticCurveTo(40,13,49,1);
-  ctx.quadraticCurveTo(47,30,19,24);ctx.lineTo(-12,24);
-  ctx.quadraticCurveTo(-32,25,-31,3);ctx.lineTo(-36,-28);ctx.lineTo(-18,-30);
-  ctx.lineTo(-10,-1);ctx.quadraticCurveTo(11,-8,22,5);finish(ctx,'#8db578',1.8);
-  ellipse(ctx,-30,-32,16,13,'#8db578',1.8);ellipse(ctx,-34,-34,2,3,C.line,0);
-  curve(ctx,[-42,-28],[-35,-23],[-29,-27],C.line,1.5);
-  for(const [x,y] of [[-3,5],[12,7],[24,15]])ellipse(ctx,x,y,4,3,'#5d925e',0);
-}
+// Das Einhorn and der Dinosaurier are the animals' own drawings
+// (tvAnimals.js), here in the 120-unit object square.
+export function unicorn(ctx) { drawTvAnimal(ctx, 'einhorn', -2, 4, 0.82); }
+export function dinosaur(ctx) { drawTvAnimal(ctx, 'dinosaurier', -4, 2, 0.86); }
 
 export const FLAVOR_COLORS={erdbeere:C.pink,minze:'#9bc89d',orange:'#f0ba6b',vanille:'#f4e4b1',
   apfel:'#a8c795',lavendel:'#c5b2d9',kokosnuss:'#f3ece0',zitrone:'#efd470',schokolade:'#87543c',
