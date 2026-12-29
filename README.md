@@ -147,13 +147,17 @@ does; its own mute button stays the way to silence it:
 
 ```js
 import { unmuteSilentSwitch } from 'sofis-land-vocab/sound';
-unmuteSilentSwitch();
+unmuteSilentSwitch({ onUnlock: () => { /* resume your AudioContext */ } });
 ```
 
-On the first tap or key it sets `navigator.audioSession.type =
-"playback"` (Safari on iOS 17+), or on older iOS loops a silent WAV in an
-`<audio>` element. Other browsers are left as they are. Only a real
-iPhone can verify it: switch on, tap, and the app should be heard.
+On the end of the first touch, click or key (iOS does not accept the start
+of a touch for media) it sets `navigator.audioSession.type = "playback"`
+(Safari on iOS 17+) and, on iPhone and iPad, loops a silent WAV in an
+`<audio>` element and unlocks speech with a silent utterance; it retries on
+the next gesture until the loop plays. Then
+`onUnlock` lets the app suspend and resume an AudioContext it already
+made. Other browsers are left as they are. Only a real iPhone can verify
+it: switch on, tap, and the app should be heard.
 
 ## Rules for changing the catalog
 
