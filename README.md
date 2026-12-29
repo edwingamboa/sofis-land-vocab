@@ -138,6 +138,23 @@ progress.words({ elsewhere: true });   // practiced in other apps: good review c
   storage: progress is shared only between apps served from the same origin.
 - Storage that is missing, full or corrupt never throws.
 
+## Sound on an iPhone in silent mode
+
+Safari on iPhone and iPad mutes a page's Web Audio (and on some iOS
+versions its speech) when the ringer's silent switch is on. Every app of
+the universe should call this once at startup, so it sounds like a video
+does; its own mute button stays the way to silence it:
+
+```js
+import { unmuteSilentSwitch } from 'sofis-land-vocab/sound';
+unmuteSilentSwitch();
+```
+
+On the first tap or key it sets `navigator.audioSession.type =
+"playback"` (Safari on iOS 17+), or on older iOS loops a silent WAV in an
+`<audio>` element. Other browsers are left as they are. Only a real
+iPhone can verify it: switch on, tap, and the app should be heard.
+
 ## Rules for changing the catalog
 
 - **Keys are forever.** Saved progress uses them. Never rename or reuse a
