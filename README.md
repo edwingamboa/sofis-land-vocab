@@ -25,7 +25,9 @@ know what the player already practiced elsewhere.
 Browse everything in the gallery: open `gallery/index.html` through any
 static server (it is also deployed to this repo's GitHub Pages). Each word
 there has a «PNG para imprimir» button: the drawing alone at 2400 px
-(20 cm at 300 ppi) on a transparent background, for books and print.
+(20 cm at 300 ppi) on a transparent background, for books and print. Its header shows the date and
+time of the push it was published from and offers newer versions; the Pages
+workflow stamps them, so a local copy shows neither.
 
 ## Install
 

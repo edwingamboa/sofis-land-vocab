@@ -31,6 +31,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect the site
         run: mkdir _site && cp -r index.js src gallery _site/ && cp gallery/redirect.html _site/index.html
+      # The page carries the date and time of the push, and version.json repeats
+      # it, so an open page can tell that a newer one was published.
+      - name: Stamp the version
+        env:
+          PUSHED_AT: ${{ github.event_name == 'push' && github.event.repository.pushed_at || '' }}
+        run: |
+          at=$(date -u -d "@${PUSHED_AT:-$(git log -1 --format=%ct)}" +%Y-%m-%dT%H:%M:%SZ)
+          sed -i "s/name=\"version\" content=\"\"/name=\"version\" content=\"$at\"/" _site/gallery/index.html
+          grep -q "content=\"$at\"" _site/gallery/index.html
+          echo "{\"version\":\"$at\"}" > _site/gallery/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
