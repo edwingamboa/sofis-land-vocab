@@ -1,6 +1,6 @@
 {
   "name": "sofis-land-vocab",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Shared German words with procedural pictures, phrases and progress for the Sofis Land apps",
   "type": "module",
   "main": "./index.js",
